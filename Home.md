@@ -6,25 +6,24 @@ sudo apt install ansible
 
 
 ---
-- name: Setup Registration Files and Install Tree
+- name: Setup Registration Directory and File
   hosts: localhost
-  become: true
-
   tasks:
-    - name: Create Registration_Number.txt
+    - name: Create directory
       file:
-        path: /path/to/Registration_Number.txt
-        state: touch
+        path: "/path/to/_73772114189"
+        state: directory
 
-    - name: Create Registration_Number
+    - name: Create 73772114189.txt
       file:
-        path: /path/to/Registration_Number
+        path: "/path/to/_73772114189/73772114189.txt"
         state: touch
 
     - name: Install tree package
       apt:
         name: tree
         state: present
+
 
 
 
