@@ -3,6 +3,24 @@ sudo apt install software-properties-common
 sudo apt-add-repository --yes --update ppa:ansible/ansible
 sudo apt install ansible
 
+---
+- name: Setup Registration Directory and File
+  hosts: localhost
+  tasks:
+    - name: Create directory
+      file:
+        path: "/path/to/Registration_Number"
+        state: directory
+
+    - name: Create Registration_Number.txt
+      file:
+        path: "/path/to/Registration_Number/Registration_Number.txt"
+        state: touch
+
+    - name: Install tree package
+      apt:
+        name: tree
+        state: present
 
 
 ---
